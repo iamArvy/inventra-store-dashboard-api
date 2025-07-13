@@ -3,8 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import { join } from 'path';
 import { AuthController } from './auth.controller';
-import { AuthService } from './services/auth/auth.service';
-import { UserService } from './services/user/user.service';
+import { AuthService } from './auth.service';
 
 @Module({
   imports: [
@@ -16,7 +15,7 @@ import { UserService } from './services/user/user.service';
           transport: Transport.GRPC,
           options: {
             package: 'auth',
-            protoPath: join(__dirname, '../../../proto/auth.proto'),
+            protoPath: join(__dirname, '../../../proto/auth/auth.proto'),
             url: configService.get<string>('AUTH_GRPC_URL'),
             // loader: {
             //   keepCase: true,
@@ -33,6 +32,6 @@ import { UserService } from './services/user/user.service';
     ]),
   ],
   controllers: [AuthController],
-  providers: [AuthService, UserService],
+  providers: [AuthService],
 })
 export class AuthModule {}
